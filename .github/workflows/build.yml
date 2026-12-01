@@ -1,0 +1,31 @@
+
+name: Build Windows EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Install Windows compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64
+
+      - name: Compile Windows EXE
+        run: |
+          x86_64-w64-mingw32-gcc main.c -O2 -o Reverse_Transaction_History.exe
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reverse-Transaction-History-EXE
+          path: Reverse_Transaction_History.exe
+
+          
